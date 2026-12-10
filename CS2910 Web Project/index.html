@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.pwnedpasswords.com; base-uri 'none'; form-action 'none';">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Project: Password Strength Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <h1>Password Strength Checker</h1>
+
+        <label for="password">Please enter a password</label>
+        <input type="password" id="password" autocomplete="off">
+
+
+        <div class="show">
+            <input type="checkbox" id="toggle">
+            <label for="toggle" class="inline-label">Show password</label>
+        </div>
+
+
+        <div class="bar-track">
+            <div class="bar-fill" id="bar"></div>
+        </div>
+
+
+        <p id="strength-label" aria-live="polite">Strength: (type a password)</p>
+
+
+        <ul id="checklist">
+            <li id="rule-length">At least 12 characters</li>
+            <li id="rule-lowercase">A lowercase letter</li>
+            <li id="rule-uppercase">An uppercase letter</li>
+            <li id="rule-number">A number</li>
+            <li id="rule-special">A special character (!@#$%^&*)</li>
+            <li id="rule-common">Not a common password</li>
+        </ul>
+
+
+        <p id="breach-result" aria-live="polite"></p>
+
+        <p class="note">
+        Note: Your password is never sent anywhere. For the password breach check, your browser creates a hash (a one-way fingerprint) of the password and sends only the first 5 characters of that hash to Have I Been Pwned, which is not enough to identify your password. Nothing is stored.
+        </p>
+
+
+
+    </main>
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
